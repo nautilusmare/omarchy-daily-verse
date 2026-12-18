@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
@@ -95,7 +96,7 @@ Panel {
 
   readonly property string tooltipText: root.verseText !== "" ? root.verseRef + " — " + root.verseText.slice(0, 80) : "Daily verse"
 
-  readonly property color contentForeground: bar ? bar.foreground : Color.foreground
+  readonly property color contentForeground: bar ? bar.foreground : Commons.Color.foreground
   readonly property string contentFontFamily: bar ? bar.fontFamily : Style.font.family
 
   // Offline fallback so the bar/panel never renders empty.
@@ -416,7 +417,7 @@ Panel {
 
             Text {
               text: root.verseRef
-              color: Color.accent
+              color: Commons.Color.accent
               font.family: root.contentFontFamily
               font.pixelSize: Style.font.caption
               font.bold: true
@@ -559,7 +560,7 @@ Panel {
                 y: commentaryFlick.visibleArea.yPosition * commentaryScroll.height
                 radius: height / 2
                 color: commentaryScrollMouse.pressed
-                  ? Color.accent
+                  ? Commons.Color.accent
                   : Util.alpha(root.contentForeground, commentaryScrollMouse.containsMouse ? 0.6 : 0.3)
               }
 
@@ -715,7 +716,7 @@ Panel {
           y: scroller.visibleArea.yPosition * scrollBar.height
           radius: height / 2
           color: scrollMouse.pressed
-            ? Color.accent
+            ? Commons.Color.accent
             : Util.alpha(root.contentForeground, scrollMouse.containsMouse ? 0.6 : 0.3)
         }
 

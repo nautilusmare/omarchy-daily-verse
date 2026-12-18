@@ -75,7 +75,10 @@ BarWidget {
     text: ""
     labelVisible: true
     hasVisualContent: true
-    horizontalMargin: 8
+    // On vertical bars the slot is the bar's thickness; keep the glyph
+    // centered without the horizontal padding used in a horizontal bar.
+    fixedWidth: root.vertical ? root.barSize : -1
+    horizontalMargin: root.vertical ? 0 : 8
     tooltipText: panelLoader.item ? panelLoader.item.tooltipText : "Daily verse"
     onPressed: function(b) {
       if (b === Qt.MiddleButton) root.newVerse()
